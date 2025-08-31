@@ -1,7 +1,7 @@
-import { useLocalStorage } from "./useStorage";
-import themes from "./themes";
+import { useLocalStorage } from "./hooks/useStorage";
+import themes from "./lib/themes";
 import Sticky from "./components/Sticky";
-import useNoteList from "./useNoteList";
+import useNoteList from "./hooks/useNoteList";
 import { IoMdSettings } from "react-icons/io";
 import { IoIosSave } from "react-icons/io";
 import { FaPlus } from "react-icons/fa6";
@@ -30,6 +30,7 @@ function App() {
 
   const setCustomTheme = (themeData) => {
     setTheme(themeData);
+
     setSettingsOpen(false);
   }
 

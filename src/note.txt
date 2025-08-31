@@ -1,0 +1,6 @@
+Todo:
+  ✅ Organize files
+  - Create context files for custom themes
+  - Create hook for getting local host data
+  - Update css with consolidated classes, especially for form inputs
+  - Udpate custom inputs to act more like custom inputs with vaue and onchange

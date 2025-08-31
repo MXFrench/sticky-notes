@@ -36,7 +36,7 @@ const unParseLinear = (str) => {
   return data;
 }
 
-const GradientCustomizer = ({ initialVal, setVal }) => {
+const GradientInput = ({ initialVal, setVal }) => {
   const [type, setType] = useState(gradientTypes[0].value);
   const [linear, setLinear] = useState(unParseLinear(initialVal));
 
@@ -131,4 +131,4 @@ const GradientCustomizer = ({ initialVal, setVal }) => {
   )
 }
 
-export default GradientCustomizer
+export default GradientInput

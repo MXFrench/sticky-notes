@@ -1,4 +1,4 @@
-import fontData from "../fontData";
+import fontData from "../../lib/fontData";
 const { loadedFonts } = fontData();
 
 const FontFamSelect = ({value, onChange}) => {

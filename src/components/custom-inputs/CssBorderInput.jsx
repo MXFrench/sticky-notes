@@ -21,7 +21,7 @@ const unParseBorder = (borderArr) => {
   return pxAdded.join(" ");
 }
 
-const BorderInput = ({ value, onChange }) => {
+const CssBorderInput = ({ value, onChange }) => {
   const borderVals = parseBorder(value);
   const [width, style, color] = borderVals;
 
@@ -69,4 +69,4 @@ const BorderInput = ({ value, onChange }) => {
   )
 }
 
-export default BorderInput
+export default CssBorderInput

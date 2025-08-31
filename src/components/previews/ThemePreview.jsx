@@ -1,4 +1,4 @@
-import { capitalize } from '../lib';
+import { capitalize } from '../../lib/functions';
 const squares = [0, 1, 2, 3, 4, 5];
 
 function ThemePreview({theme, selectTheme, currentThemeName}) {

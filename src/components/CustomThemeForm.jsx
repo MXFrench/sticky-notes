@@ -1,10 +1,10 @@
-import FontFamSelect from "./FontFamSelect";
-import BoxShadowInput from "./BoxShadowInput";
-import NoteColorSelector from "./NoteColorSelector";
-import CustomThemePreview from "./CustomThemePreview";
+import FontFamSelect from "./custom-inputs/FontFamSelect";
+import BoxShadowInput from "./custom-inputs/CssBoxShadowInput";
+import NoteColorSelector from "./custom-inputs/NoteColorSelector";
+import CustomThemePreview from "./previews/CustomThemePreview";
 import ThemeBgSelect from "./ThemeBgSelect";
-import BorderInput from "./BorderInput";
-import ColorVarsInputs from "./ColorVarsInputs";
+import CssBorderInput from "./custom-inputs/CssBorderInput";
+import ColorVarsInputs from "./custom-inputs/ColorVarsInputs";
 
 const CustomThemeForm = ({ customTheme }) => {
   const {
@@ -58,7 +58,7 @@ const CustomThemeForm = ({ customTheme }) => {
           </label>
 
           {/* Border */}
-          <BorderInput
+          <CssBorderInput
             value={fields.nBorder}
             onChange={(val) => updateFields("nBorder", val)}
           />

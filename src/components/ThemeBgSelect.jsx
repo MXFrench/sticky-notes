@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import GradientCustomizer from "./GradientCustomizer";
-import { getBlackWhite } from "../lib";
-import PatternPicker from "./PatternPicker";
+import GradientInput from "./custom-inputs/GradientInput";
+import { getBlackWhite } from "../lib/functions";
+import PatternPicker from "./custom-inputs/PatternPicker";
 
 const setTabs = [
   {
@@ -78,7 +78,7 @@ const ThemeBgSelect = ({ bgStyles, setBgStyles }) => {
 
         {/* Gradient Picker */}
         {tab === setTabs[1].name && (
-          <GradientCustomizer initialVal={gradient} setVal={(str) => setGradient(str)} />
+          <GradientInput initialVal={gradient} setVal={(str) => setGradient(str)} />
         )}
 
         {/* Pattern Picker */}

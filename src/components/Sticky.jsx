@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { IoMdColorPalette } from "react-icons/io";
 import { MdDelete } from "react-icons/md";
-import ColorMenu from "./ColorMenu";
-import DeleteMenu from "./DeleteMenu";
+import ColorMenu from "./menus/ColorMenu";
+import DeleteMenu from "./menus/DeleteMenu";
 
 const Sticky = ({ note, functions, noteStyles, noteColors }) => {
   const { id, title, content, colorId } = note;

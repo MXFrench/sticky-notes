@@ -1,6 +1,6 @@
 import { useState } from "react"
-import fontData from "./fontData";
-import { useLocalStorage } from "./useStorage";
+import fontData from "../lib/fontData";
+import { useLocalStorage } from "../hooks/useStorage";
 const { loadedFonts } = fontData();
 
 const colorVarsTemplate = [

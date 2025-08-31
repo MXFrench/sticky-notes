@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getBlackWhite } from '../lib';
+import { getBlackWhite } from "../../lib/functions";
 
 const CustomThemePreview = ({ fields, noteColors, bgStyles }) => {
   const [curCol, setCurCol] = useState(0);

@@ -1,10 +1,10 @@
 import { IoMdClose } from "react-icons/io";
-import themes from "../themes";
-import ThemePreview from "./ThemePreview";
-import { capitalize } from "../lib";
+import themes from "../lib/themes";
+import ThemePreview from "./previews/ThemePreview";
+import { capitalize } from "../lib/functions";
 import { useState } from "react";
 import CustomThemeForm from "./CustomThemeForm";
-import useCustomTheme from "../useCustomTheme";
+import useCustomTheme from "../hooks/useCustomTheme";
 
 const SettingsPopup = ({ close, saveTheme, currentTheme, setCustomTheme }) => {
   const [customOpen, setCustomOpen] = useState(false);
