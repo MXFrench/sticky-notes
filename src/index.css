@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  /* --background: #fff;
+  --text: #242424;
+  --borders: #CECECE;
+  --btn-bg-dk: #384153;
+  --btn-bg-pr: #22B8DB;
+  --btn-bg-acc: #1C7595;
+  --btn-text: #F3F4F6;
+  --delete: #F6666A; */
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-text: var(--text);
+  --color-borders: var(--borders);
+  --color-btn-bg-dk: var(--btn-bg-dk);
+  --color-btn-bg-pr: var(--btn-bg-pr);
+  --color-btn-bg-acc: var(--btn-bg-acc);
+  --color-btn-text: var(--btn-text);
+  --color-delete: var(--delete);
+}
+
+.sticky-note textarea::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sticky-note textarea::-webkit-scrollbar-thumb {
+  background-color: rgba(255,255,255,.5);
+  border-radius: 1rem;
+}
+
+.sticky-note textarea::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+.sticky-note textarea::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255,255,255,.7);
+  cursor: default;
+}
+
+/* Typography */
+
+.heading-1 {
+  @apply text-xl md:text-3xl font-bold tracking-tight;
+}
+
+.heading-2 {
+  @apply font-bold text-2xl max-sm:text-xl tracking-tight;
+}
+
+.heading-3 {
+  @apply font-bold text-xl max-sm:text-lg tracking-tight;
+}
+
+.heading-4 {
+  @apply text-lg font-semibold;
+}
