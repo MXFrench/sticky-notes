@@ -89,6 +89,11 @@
   text-sm font-semibold;
 }
 
+.block-label {
+  @apply grid grid-cols-[auto_1fr] items-center gap-2 cursor-pointer max-sm:grid-cols-1
+  font-semibold text-lg;
+}
+
 .input {
   @apply px-2 py-1 w-full
   outline-0 focus-visible:ring-2 ring-btn-bg-pr/50 rounded-xs

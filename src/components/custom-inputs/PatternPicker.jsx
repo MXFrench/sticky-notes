@@ -12,7 +12,7 @@ const patternBgis = [
   "linear-gradient(35deg, transparent 50%, $color 50%, $color calc(50% + $thicknesspx), transparent calc(50% + $thicknesspx))",
 ];
 
-const PatternPicker = ({ value, onChange }) => {
+const PatternPicker = ({ onChange }) => {
   const [patternVars, setPatternVars] = useState({
     color: "#E5E5E5",
     thickness: 2,
@@ -106,25 +106,3 @@ const PatternPicker = ({ value, onChange }) => {
 }
 
 export default PatternPicker
-
-// body {
-//   --color: #E5E5E5;
-//   --thickness: .125rem;
-//   --baseColor: #ffffff;
-//   --size: 2rem;
-// /*   background-image: radial-gradient(var(--color) var(--thickness), transparent 0); */
-// /*   background-image: linear-gradient(var(--color) var(--thickness), transparent 0); */
-// /*   background-image: linear-gradient(to right, var(--color) var(--thickness), transparent 0); */
-// /*   background-image: linear-gradient(to right, var(--color) var(--thickness), transparent 0), linear-gradient(var(--color) var(--thickness), transparent 0);; */
-// /*   background-image: linear-gradient(45deg, transparent 50%, var(--color) 50%, transparent calc(50% + var(--thickness))), linear-gradient(135deg, transparent 50%, var(--color) 50%, transparent calc(50% + var(--thickness))); */
-// /*   background-image: linear-gradient(45deg, transparent 50%, var(--color) 50%, transparent calc(50% + var(--thickness))); */
-// /*   background-image: linear-gradient(135deg, transparent 50%, var(--color) 50%, transparent calc(50% + var(--thickness))); */
-// /*   background-image: linear-gradient(15deg, transparent 50%, var(--color) 50%, transparent calc(50% + var(--thickness))), linear-gradient(75deg, transparent 50%, var(--color) 50%, transparent calc(50% + var(--thickness))); */
-//   background-image: linear-gradient(35deg, transparent 50%, var(--color) 50%, transparent calc(50% + var(--thickness)));
-  
-//   background-color: var(--baseColor);
-//   background-size: var(--size) var(--size);
-  
-  
-//   height: 100vh;
-// }
