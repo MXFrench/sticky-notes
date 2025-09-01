@@ -1,34 +1,39 @@
-import { IoMdClose } from "react-icons/io";
-import themes from "../lib/themes";
-import ThemePreview from "./previews/ThemePreview";
-import { capitalize } from "../lib/functions";
-import { useState } from "react";
 import CustomThemeForm from "./CustomThemeForm";
-import useCustomTheme from "../hooks/useCustomTheme";
+import ThemePreview from "./previews/ThemePreview";
+import useToggle from "../hooks/useToggle";
+import themes from "../lib/themes";
+import { capitalize } from "../lib/functions";
+import { useTheme } from "../context/ThemeContext";
+import { IoMdClose } from "react-icons/io";
 
-const SettingsPopup = ({ close, saveTheme, currentTheme, setCustomTheme }) => {
-  const [customOpen, setCustomOpen] = useState(false);
-  const customTheme = useCustomTheme();
+const SettingsPopup = ({ close }) => {
+  const { theme } = useTheme();
+  const [customOpen, toggleCustom] = useToggle();
+  // const customTheme = useCustomTheme();
 
   return (
     <div className="fixed h-screen w-full inset-0 bg-black/75 z-100 backdrop-blur-xs py-12 px-4">
+      {/* Close Button */}
       <button className="absolute top-4 right-4 text-white p-2 rounded-full cursor-pointer transition hover:bg-white/15"
         onClick={close}
-      >
-        <IoMdClose />
-      </button>
+      ><IoMdClose /></button>
 
+      {/* Popup screen */}
       <article className="container h-full bg-background text-text mx-auto rounded-2xl shadow-2xl grid grid-rows-[auto_1fr_auto] items-start">
         <header className="p-4 border-b border-borders flex justify-between items-center max-sm:flex-col">
           <h1 className="heading-1">Choose Theme</h1>
-          <h2 className="text-md md:text-lg">Current Theme: {capitalize(currentTheme.name)}</h2>
+          <h2 className="text-md md:text-lg">Current Theme: {capitalize(theme?.name)}</h2>
         </header>
         
         {customOpen ? (<>
-          <CustomThemeForm customTheme={customTheme} />
+          {/* Temporary button */}
+          <button className="bg-blue-500 py-2 px-4 rounded cursor-pointer hover:bg-blue-600 transition w-20 m-8 font-bold text-white"
+            onClick={() => toggleCustom(false)}
+          >Close</button>
+          {/* <CustomThemeForm customTheme={customTheme} />
           <footer className="px-4 py-3 border-t border-borders flex justify-center gap-4">
             <button className="px-4 py-2 text-btn-text bg-btn-bg-dk hover:bg-btn-bg-acc cursor-pointer transition rounded leading-none"
-              onClick={() => setCustomOpen(false)}
+              onClick={() => toggleCustom(false)}
             >Cancel</button>
 
             <button className="px-4 py-2 text-btn-text bg-btn-bg-pr hover:bg-btn-bg-acc cursor-pointer transition rounded leading-none"
@@ -38,17 +43,21 @@ const SettingsPopup = ({ close, saveTheme, currentTheme, setCustomTheme }) => {
             <button className="px-4 py-2 text-btn-text bg-btn-bg-dk/75 hover:bg-btn-bg-dk cursor-pointer transition rounded leading-none"
               onClick={() => customTheme.saveDraft()}
             >Save Draft</button>
-          </footer>
+          </footer> */}
         </>) : (
           <section className="h-full grid grid-cols-3 auto-rows-min max-lg:grid-cols-2 max-sm:grid-cols-1 gap-4 px-4 py-6 overflow-y-auto">
-            <div className={`border border-borders bg-gray-100 text-gray-900 rounded-lg p-4 cursor-pointer ${currentTheme.name === "custom" && "ring-3 ring-btn-bg-pr"}`}
-              onClick={() => setCustomOpen(true)}
-            >
+            {/* Create custom theme button */}
+            <div className={`border border-borders bg-gray-100 text-gray-900 rounded-lg p-4 cursor-pointer ${theme?.name === "custom" && "ring-3 ring-btn-bg-pr"}`}
+            onClick={() => toggleCustom(true)}>
               <div className="size-full flex items-center justify-center">
-                <h3 className="font-sans text-4xl text-center">Create a Custom Theme</h3>
+                <button className="font-sans text-4xl text-center cursor-pointer"
+                  onClick={() => toggleCustom(true)}
+                >Create a Custom Theme</button>
               </div>
             </div>
-            {themes.map(theme => <ThemePreview key={theme.name} theme={theme} selectTheme={saveTheme} currentThemeName={currentTheme.name} />)}
+
+            {/* Theme previews/selectors */}
+            {themes.map(currentTheme => <ThemePreview key={currentTheme.name} currentTheme={currentTheme} />)}
           </section>
         )}
       </article>

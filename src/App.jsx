@@ -1,27 +1,13 @@
-import { useLocalStorage } from "./hooks/useStorage";
-import themes from "./lib/themes";
-import { useEffect } from "react";
-import SettingsPopup from "./components/SettingsPopup";
-import AllNotes from "./components/dashboard/AllNotes";
-import NoteListProvider from "./context/NoteListContext";
-import useToggle from "./hooks/useToggle";
 import Header from "./components/Header";
+import AllNotes from "./components/dashboard/AllNotes";
+import SettingsPopup from "./components/SettingsPopup";
+import useToggle from "./hooks/useToggle";
+import NoteListProvider from "./context/NoteListContext";
 import { useTheme } from "./context/ThemeContext";
 
 function App() {
   const { theme } = useTheme();
-  // const [theme, setTheme] = useLocalStorage("theme", themes[0]);
   const [settingsOpen, toggleSettings] = useToggle();
-
-  // const saveTheme = (themeName) => {
-  //   const selectedTheme = themes.filter(t => t.name === themeName)[0];
-  //   setTheme(selectedTheme);
-  // }
-
-  // const setCustomTheme = (themeData) => {
-  //   // setTheme(themeData);
-  //   toggleSettings(false);
-  // }
   
   return (
     <NoteListProvider>
@@ -33,7 +19,7 @@ function App() {
         </div>
       </main>
       
-      {/* {settingsOpen && <SettingsPopup close={() => toggleSettings(false)} saveTheme={saveTheme} currentTheme={theme} setCustomTheme={setCustomTheme} /> } */}
+      {settingsOpen && <SettingsPopup close={() => toggleSettings(false)} /> }
     </NoteListProvider>
   )
 }
