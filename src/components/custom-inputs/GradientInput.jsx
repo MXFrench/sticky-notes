@@ -1,144 +1,120 @@
-import React from 'react'
+import { useEffect, useState } from "react"
+import useArray from "../../hooks/useArray";
+
+const gradientTypes = [
+  {
+    id: 0,
+    name: "Linear Gradient",
+    value: "linear-gradient",
+  },
+  {
+    id: 1,
+    name: "Repeating Linear Gradient",
+    value: "repeating-linear-gradient",
+  },
+  {
+    id: 2,
+    name: "Radial Gradient",
+    value: "radial-gradient",
+  },
+  {
+    id: 3,
+    name: "Conic Gradient",
+    value: "conic-gradient",
+  },
+  {
+    id: 4,
+    name: "Repeating Conic Gradient",
+    value: "repeating-conic-gradient",
+  }
+];
+
+const gradientDefaults = {
+  "linear-gradient": [90, "#9FC1DB", 0, "#FFEC95", 100],
+  "repeating-linear-gradient": [90, "#9FC1DB", 0, "#FFEC95", 20],
+  "radial-gradient": ["#9FC1DB", 0, "#FFEC95", 100],
+  "conic-gradient": ["#9FC1DB", 0, "#FFEC95", 100],
+  "repeating-conic-gradient": ["#9FC1DB", 0, "#FFEC95", 20],
+}
+
+const strToVals = (value) => {
+  const arr = value.split("(")[1].split(")").join().split(" ").map(a => a.split(",").join(""));
+  const vals = arr.map(v => {
+    if (v.includes("deg")) return parseInt(v.split("deg").join(""));
+    if (v.includes("%")) return parseInt(v.split("#").join(""));
+    return v;
+  });
+  return vals;
+}
+
+const valsToStr = (vals) => {
+  const isLinear = vals.length === 5;
+  const stringified = vals.map((v, i) => {
+    if (typeof v === "string") return v;
+    if (isLinear && i === 0) return `${v}deg`;
+    return `${v}%`;
+  });
+  const str = stringified.reduce((curStr, nextBit, index) => {
+    const separator = isLinear ? (
+      index % 2 === 0 ? " " : ", "
+    ) : (
+      index % 2 === 0 ? ", " : " "
+    );
+    return `${curStr}${separator}${nextBit}`;
+  });
+  return str;
+}
 
 const GradientInput = ({ value, onChange }) => {
+  const [type, setType] = useState(value.split("(")[0] || "linear-gradient");
+  const [gradVals, updateGradVals, resetArr] = useArray(strToVals(value));
+
+  const getLabel = (i) => {
+    const format = gradVals.length === 5 ? (
+      ["Direction", "Start Color", "Position", "End Color", "Position"]
+    ) : (
+      ["Start Color", "Position", "End Color", "Position"]
+    );
+    return format[i];
+  }
+
+  useEffect(() => {
+    onChange(`${type}(${valsToStr(gradVals)})`);
+  }, [gradVals]);
+  
+  useEffect(() => {
+    if (value.includes(type)) return; // Return if current value is the same kind of gradient as the selected type
+    resetArr(gradientDefaults[type]);
+  }, [type]);
+
   return (
-    <div>GradientInput</div>
+    <section className="grid gap-2">
+      {/* Gradient Type Select */}
+      <label className="grid grid-cols-[auto_1fr] gap-2 items-center">
+        <span className="font-semibold">Gradient Type:</span>
+        <select value={type} onChange={(e) => setType(e.target.value)} className="select">
+          {gradientTypes.map(type => (
+            <option key={type.id} value={type.value}>{type.name}</option>
+          ))}
+        </select>
+      </label>
+      
+      {/* Other inputs */}
+      <div className="flex gap-2 items-center flex-wrap">
+        {gradVals?.map((v, i) => (
+          <label key={i} className="inline-label w-40">
+            <span>{getLabel(i)}</span>
+            <input className="input"
+              type={JSON.stringify(v).includes("#") ? "color" : "number"}
+              min={0}
+              value={v}
+              onChange={(e) => updateGradVals(i, e.target.value)}
+            />
+          </label>
+        ))}
+      </div>
+    </section>
   )
 }
 
 export default GradientInput
-
-// import { useEffect, useState } from "react";
-
-// const gradientTypes = [
-//   {
-//     id: 0,
-//     name: "Linear Gradient",
-//     value: "linear-gradient",
-//   },
-//   {
-//     id: 1,
-//     name: "Radial Gradient",
-//     value: "radial-gradient",
-//   },
-//   {
-//     id: 2,
-//     name: "Conic Gradient",
-//     value: "conic-gradient",
-//   }
-// ];
-
-// const parseLinear = (obj) => {
-//   const {direction, startPos, startCol, endPos, endCol} = obj;
-//   return `linear-gradient(${direction}deg, ${startCol} ${startPos}%, ${endCol} ${endPos}%)`;
-// }
-
-// const unParseLinear = (str) => {
-//   const cleanStr = str.split("linear-gradient(").join("").split(")").join("");
-//   const strData = cleanStr.split(" ").map(d => d.split(",").join(""));
-//   const data = {
-//     direction: parseInt(strData[0].split("deg").join("")),
-//     startCol: strData[1],
-//     startPos: parseInt(strData[2].split("%").join("")),
-//     endCol: strData[3],
-//     endPos: parseInt(strData[4].split("%").join("")),
-//   }
-//   return data;
-// }
-
-// const GradientInput = ({ initialVal, setVal }) => {
-//   const [type, setType] = useState(gradientTypes[0].value);
-//   const [linear, setLinear] = useState(unParseLinear(initialVal));
-
-//   const updateLinear = (field, val) => {
-//     setVal(parseLinear(linear));
-//     setLinear(prev => ({
-//       ...prev,
-//       [field]: val,
-//     }));
-//   }
-
-//   const handleDirectionChange = (e) => {
-//     const curVal = e.target.value;
-//     const fixVal = (val, min, max) => {
-//       if (val > max) {
-//         return max;
-//       } else if (val < min) {
-//         return min;
-//       } else {
-//         return val;
-//       }
-//     }
-//     updateLinear("direction", fixVal(curVal, 0, 360));
-//   }
-
-//   return (
-//     <section className="grid gap-2">
-//       <label className="grid grid-cols-[auto_1fr] gap-2 items-center">
-//         <span className="font-semibold">Gradient Type:</span>
-//         <select className="w-full py-2 px-3 rounded border border-borders focus-visible:ring-2 focus-visible:ring-btn-bg-pr transition outline-0 cursor-pointer"
-//           value={type} onChange={(e) => setType(e.target.value)}
-//         >
-//           {gradientTypes.map(type => (
-//             <option key={type.id} value={type.value}>{type.name}</option>
-//           ))}
-//         </select>
-//       </label>
-      
-//       <div className="grid min-[32rem]:grid-cols-2 md:grid-cols-[1fr_repeat(2,_1fr_2fr)] gap-4">
-//         <label className="max-md:col-span-full grid grid-cols-[auto_1fr] gap-2 items-center rounded-sm border border-borders px-1 text-xs font-semibold">
-//           <span>Direction</span>
-//           <input type="number" 
-//             min={0} max={360} maxLength={3}
-//             placeholder="degrees" 
-//             className="px-2 py-1 outline-0 focus-visible:ring-2 ring-btn-bg-pr/50 rounded-xs"
-//             value={linear.direction}
-//             onChange={handleDirectionChange}
-//           />
-//         </label>
-
-//         <label className="grid grid-cols-[auto_1fr] gap-2 items-center rounded-sm border border-borders px-1 text-xs font-semibold">
-//           <span>Start</span>
-//           <input type="number" 
-//             min={0} max={100} 
-//             placeholder="%" 
-//             className="px-2 py-1 outline-0 focus-visible:ring-2 ring-btn-bg-pr/50 rounded-xs" 
-//             value={linear.startPos}
-//             onChange={(e) => updateLinear("startPos", e.target.value)}
-//           />
-//         </label>
-
-//         <label className="grid grid-cols-[auto_1fr] gap-2 items-center rounded-sm border border-borders px-1 text-xs font-semibold">
-//           <span>Color</span>
-//           <input type="color" 
-//             className="w-full cursor-pointer"
-//             value={linear.startCol}
-//             onChange={(e) => updateLinear("startCol", e.target.value)}
-//           />
-//         </label>
-
-//         <label className="grid grid-cols-[auto_1fr] gap-2 items-center rounded-sm border border-borders px-1 text-xs font-semibold">
-//           <span>End</span>
-//           <input type="number" 
-//             min={0} max={100} 
-//             placeholder="%" 
-//             className="px-2 py-1 outline-0 focus-visible:ring-2 ring-btn-bg-pr/50 rounded-xs"
-//             value={linear.endPos}
-//             onChange={(e) => updateLinear("endPos", e.target.value)}
-//           />
-//         </label>
-        
-//         <label className="grid grid-cols-[auto_1fr] gap-2 items-center rounded-sm border border-borders px-1 text-xs font-semibold">
-//           <span>Color</span>
-//           <input type="color"
-//             className="w-full cursor-pointer"
-//             value={linear.endCol}
-//             onChange={(e) => updateLinear("endCol", e.target.value)}
-//           />
-//         </label>
-//       </div>
-//     </section>
-//   )
-// }
-
-// export default GradientInput

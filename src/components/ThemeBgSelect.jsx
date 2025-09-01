@@ -94,7 +94,10 @@ const ThemeBgSelect = () => {
 
         {/* Gradient Background */}
         {tab === setTabs[1].name && (
-          <GradientInput value={gradient} onChange={(val) => setGradient(val)} />
+          <GradientInput 
+            value={gradient.backgroundImage} 
+            onChange={(val) => setGradient({backgroundImage: val})} 
+          />
         )}
 
       </section>
