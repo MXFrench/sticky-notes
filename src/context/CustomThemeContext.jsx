@@ -114,10 +114,20 @@ export default function CustomThemeProvider({ children }) {
     setCustomTheme(draft);
   }
 
+  const setBgStyles = (bgStyleObj) => {
+    setDraft(prev => ({
+      ...prev,
+      backgroundStyles: {
+        fontFamily: prev.backgroundStyles.fontFamily,
+        ...bgStyleObj,
+      }
+    }));
+  }
+
   const returnVal = {
     draft,
     set,
-    setDraft,
+    setBgStyles,
     saveDraft,
   }
 
