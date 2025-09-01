@@ -4,15 +4,13 @@ import useToggle from "../hooks/useToggle";
 import { useNoteList } from "../context/NoteListContext";
 import { IoMdColorPalette } from "react-icons/io";
 import { MdDelete } from "react-icons/md";
-
-// THEME_CONTEXT_UPDATE
-const noteStyles = {};
+import { useTheme } from "../context/ThemeContext";
 
 const Sticky = ({note}) => {
+  const { theme } = useTheme();
+
   const { functions: {
-    addNote,
     deleteNote,
-    changeNoteColor,
     updateNote,
   } } = useNoteList();
 
@@ -21,7 +19,10 @@ const Sticky = ({note}) => {
 
   return (
     <article className="sticky-note aspect-1/1 w-full grid grid-rows-[auto_1fr] overflow-hidden relative transition"
-    style={noteStyles}>
+    style={{
+      ...theme?.noteStyles,
+      backgroundColor: theme?.noteColors[note?.colorId],
+    }}>
       <header className="py-2 px-4 text-center leading-none text-xl bg-black/15 grid grid-cols-[auto_1fr_auto] font-bold">
         
         {/* Open color menu button */}

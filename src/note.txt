@@ -1,10 +1,11 @@
 Todo:
   ✅ Organize files
-  - Rework note data thing with context to avoid endless nesting
+  ✅ Rework note data thing with context to avoid endless nesting
+  ✅ Create useReadStorage hook
+  ✅ Create context for theme
   - Create context files for custom themes
-  - Create hook for getting local host data
   - Update css with consolidated classes, especially for form inputs
   - Udpate custom inputs to act more like custom inputs with vaue and onchange
-
+  ✅ Put the theme provider wrapper in main.jsx since the whole site will need it
 
 I'm puttting THEME_CONTEXT_UPDATE at the top of the files that will need to be updated with theme context functions.

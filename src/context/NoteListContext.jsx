@@ -53,13 +53,11 @@ export default function NoteListProvider({ children }) {
   }
 
   // Save Function
-
   const saveNotes = () => {
     setSavedNotes(noteList);
   }
 
   // Return
-
   const returnVal = {
     noteList,
     functions: {

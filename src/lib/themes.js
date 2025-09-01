@@ -11,16 +11,6 @@ const themes = [
       color: "#242424",
       fontFamily: getFamily("Indie Flower"),
     },
-    colorVariables: [
-      ["--background", "#ffffff"],
-      ["--text", "#242424"],
-      ["--borders", "#CECECE"],
-      ["--btn-bg-dk", "#384153"],
-      ["--btn-bg-pr", "#22B8DB"],
-      ["--btn-bg-acc", "#1C7595"],
-      ["--btn-text", "#F3F4F6"],
-      ["--delete", "#F6666A"],
-    ],
     noteSectionStyles: {
       fontFamily: getFamily("Indie Flower"),
       color: "#242424",
@@ -32,6 +22,48 @@ const themes = [
     noteColors: [
       "#FFF0B5", "#FFDBD6", "#DAFFC8", "#C7FFFB", "#C1D2FF", "#CFC1FF",
     ],
+    colorVariables: [
+      {
+        id: "--background",
+        name: "Background Color",
+        value: "#ffffff",
+      },
+      {
+        id: "--text",
+        name: "Text Color",
+        value: "#242424",
+      },
+      {
+        id: "--borders",
+        name: "Borders Color",
+        value: "#CECECE",
+      },
+      {
+        id: "--btn-bg-dk",
+        name: "Button Dark Background",
+        value: "#384153",
+      },
+      {
+        id: "--btn-bg-pr",
+        name: "Button Primary Background",
+        value: "#22B8DB",
+      },
+      {
+        id: "--btn-bg-acc",
+        name: "Button Accent Background",
+        value: "#1C7595",
+      },
+      {
+        id: "--btn-text",
+        name: "Button Text Color",
+        value: "#F3F4F6",
+      },
+      {
+        id: "--delete",
+        name: "Some Red Color",
+        value: "#F6666A",
+      },
+    ],
   },
   {
     name: "wood",
@@ -41,16 +73,6 @@ const themes = [
       color: "#ffffff",
       fontFamily: getFamily("Roboto"),
     },
-    colorVariables: [
-      ["--background", "#6a615c"],
-      ["--text", "#ffffff"],
-      ["--borders", "#bca294"],
-      ["--btn-bg-dk", "#3c2e26"],
-      ["--btn-bg-pr", "#409b70"],
-      ["--btn-bg-acc", "#409b8f"],
-      ["--btn-text", "#ffffff"],
-      ["--delete", "#ffb3b5"],
-    ],
     noteSectionStyles: {
       fontFamily: getFamily("Roboto"),
       color: "#242424",
@@ -60,6 +82,48 @@ const themes = [
     },
     noteColors: [
       "#ffffff", "#F6CCAA", "#A9DEC1", "#A4D2E0", "#CECECE", "#C6A7D5",
+    ],
+    colorVariables: [
+      {
+        id: "--background",
+        name: "Background Color",
+        value: "#6a615c",
+      },
+      {
+        id: "--text",
+        name: "Text Color",
+        value: "#ffffff",
+      },
+      {
+        id: "--borders",
+        name: "Borders Color",
+        value: "#bca294",
+      },
+      {
+        id: "--btn-bg-dk",
+        name: "Button Dark Background",
+        value: "#3c2e26",
+      },
+      {
+        id: "--btn-bg-pr",
+        name: "Button Primary Background",
+        value: "#409b70",
+      },
+      {
+        id: "--btn-bg-acc",
+        name: "Button Accent Background",
+        value: "#409b8f",
+      },
+      {
+        id: "--btn-text",
+        name: "Button Text Color",
+        value: "#ffffff",
+      },
+      {
+        id: "--delete",
+        name: "Some Red Color",
+        value: "#ffb3b5",
+      },
     ],
   },
 ];

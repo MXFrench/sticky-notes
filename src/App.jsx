@@ -6,29 +6,22 @@ import AllNotes from "./components/dashboard/AllNotes";
 import NoteListProvider from "./context/NoteListContext";
 import useToggle from "./hooks/useToggle";
 import Header from "./components/Header";
-
-// THEME_CONTEXT_UPDATE
+import { useTheme } from "./context/ThemeContext";
 
 function App() {
-  const [theme, setTheme] = useLocalStorage("theme", themes[0]);
+  const { theme } = useTheme();
+  // const [theme, setTheme] = useLocalStorage("theme", themes[0]);
   const [settingsOpen, toggleSettings] = useToggle();
 
-  const saveTheme = (themeName) => {
-    const selectedTheme = themes.filter(t => t.name === themeName)[0];
-    setTheme(selectedTheme);
-  }
+  // const saveTheme = (themeName) => {
+  //   const selectedTheme = themes.filter(t => t.name === themeName)[0];
+  //   setTheme(selectedTheme);
+  // }
 
-  const setCustomTheme = (themeData) => {
-    setTheme(themeData);
-
-    toggleSettings(false);
-  }
-
-  useEffect(() => {
-    theme?.colorVariables?.forEach(([varName, val]) => {
-      document.documentElement.style.setProperty(varName, val);
-    });
-  }, [theme]);
+  // const setCustomTheme = (themeData) => {
+  //   // setTheme(themeData);
+  //   toggleSettings(false);
+  // }
   
   return (
     <NoteListProvider>
@@ -40,7 +33,7 @@ function App() {
         </div>
       </main>
       
-      {settingsOpen && <SettingsPopup close={() => toggleSettings(false)} saveTheme={saveTheme} currentTheme={theme} setCustomTheme={setCustomTheme} /> }
+      {/* {settingsOpen && <SettingsPopup close={() => toggleSettings(false)} saveTheme={saveTheme} currentTheme={theme} setCustomTheme={setCustomTheme} /> } */}
     </NoteListProvider>
   )
 }
