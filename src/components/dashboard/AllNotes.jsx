@@ -1,5 +1,5 @@
-import { useNoteList } from "../../context/NoteListContext"
-import { useTheme } from "../../context/ThemeContext";
+import { useNoteList } from "../../hooks/useCustomContext";
+import { useTheme } from "../../hooks/useCustomContext";
 import Sticky from "../Sticky";
 
 const AllNotes = () => {

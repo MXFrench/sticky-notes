@@ -8,4 +8,4 @@ Todo:
   - Udpate custom inputs to act more like custom inputs with vaue and onchange
   ✅ Put the theme provider wrapper in main.jsx since the whole site will need it
 
-NEXT TODO: Create custom theme context and open SettingsPopup.jsx, find the commented out stuff, and go from there.
+NOTE: When finished with the useCustomTheme implementation, delete old useCustomTheme hook

@@ -2,11 +2,7 @@ import { createContext, useContext, useEffect } from "react"
 import { useLocalStorage } from "../hooks/useStorage";
 import themes from "../lib/themes";
 
-const ThemeContext = createContext();
-
-export function useTheme() {
-  return useContext(ThemeContext);
-}
+export const ThemeContext = createContext();
 
 export default function ThemeProvider({ children }) {
   const [theme, setTheme] = useLocalStorage("theme", themes[0]);

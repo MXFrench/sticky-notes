@@ -1,11 +1,7 @@
 import { createContext, useContext, useState } from "react";
 import { useLocalStorage } from "../hooks/useStorage";
 
-const NoteListContext = createContext();
-
-export function useNoteList() {
-  return useContext(NoteListContext);
-}
+export const NoteListContext = createContext();
 
 const getNewNote = (title, content, colorId) => {
   return {

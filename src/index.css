@@ -25,6 +25,8 @@
   --color-delete: var(--delete);
 }
 
+/* Sticky note scrollbar */
+
 .sticky-note textarea::-webkit-scrollbar {
   width: 6px;
 }
@@ -73,4 +75,10 @@
 
 .btn-acc {
   @apply bg-btn-bg-acc hover:bg-btn-bg-pr text-btn-text;
+}
+
+/* Custom Theme Form */
+
+.form-section {
+  @apply grid gap-4;
 }

@@ -3,7 +3,7 @@ import AllNotes from "./components/dashboard/AllNotes";
 import SettingsPopup from "./components/SettingsPopup";
 import useToggle from "./hooks/useToggle";
 import NoteListProvider from "./context/NoteListContext";
-import { useTheme } from "./context/ThemeContext";
+import { useTheme } from "./hooks/useCustomContext";
 
 function App() {
   const { theme } = useTheme();

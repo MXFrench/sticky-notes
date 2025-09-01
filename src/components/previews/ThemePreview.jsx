@@ -1,4 +1,4 @@
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from '../../hooks/useCustomContext';
 import { capitalize } from '../../lib/functions';
 const squares = [0, 1, 2, 3, 4, 5];
 

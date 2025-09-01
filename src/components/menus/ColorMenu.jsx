@@ -1,7 +1,7 @@
 import { FaCheck } from "react-icons/fa";
 import { IoClose } from "react-icons/io5";
-import { useTheme } from "../../context/ThemeContext";
-import { useNoteList } from "../../context/NoteListContext";
+import { useTheme } from "../../hooks/useCustomContext";
+import { useNoteList } from "../../hooks/useCustomContext";
 
 const ColorMenu = ({ note, closeMenu }) => {
   const { theme } = useTheme();

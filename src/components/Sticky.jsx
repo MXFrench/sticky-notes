@@ -1,10 +1,10 @@
 import ColorMenu from "./menus/ColorMenu";
 import DeleteMenu from "./menus/DeleteMenu";
 import useToggle from "../hooks/useToggle";
-import { useNoteList } from "../context/NoteListContext";
+import { useNoteList } from "../hooks/useCustomContext";
 import { IoMdColorPalette } from "react-icons/io";
 import { MdDelete } from "react-icons/md";
-import { useTheme } from "../context/ThemeContext";
+import { useTheme } from "../hooks/useCustomContext";
 
 const Sticky = ({note}) => {
   const { theme } = useTheme();
