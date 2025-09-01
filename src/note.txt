@@ -1,6 +1,10 @@
 Todo:
   ✅ Organize files
+  - Rework note data thing with context to avoid endless nesting
   - Create context files for custom themes
   - Create hook for getting local host data
   - Update css with consolidated classes, especially for form inputs
   - Udpate custom inputs to act more like custom inputs with vaue and onchange
+
+
+I'm puttting THEME_CONTEXT_UPDATE at the top of the files that will need to be updated with theme context functions.

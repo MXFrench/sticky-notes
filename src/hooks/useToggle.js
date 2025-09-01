@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function ({ defaultVal = false }) {
+export default function (defaultVal = false) {
   const [isOpen, setIsOpen] = useState(defaultVal);
 
   const toggle = (setTo = null) => {

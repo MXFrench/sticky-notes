@@ -1,66 +1,62 @@
-import { useState } from "react";
-import { IoMdColorPalette } from "react-icons/io";
-import { MdDelete } from "react-icons/md";
 import ColorMenu from "./menus/ColorMenu";
 import DeleteMenu from "./menus/DeleteMenu";
+import useToggle from "../hooks/useToggle";
+import { useNoteList } from "../context/NoteListContext";
+import { IoMdColorPalette } from "react-icons/io";
+import { MdDelete } from "react-icons/md";
 
-const Sticky = ({ note, functions, noteStyles, noteColors }) => {
-  const { id, title, content, colorId } = note;
-  const { deleteNote, changeNoteColor, updateNote } = functions;
+// THEME_CONTEXT_UPDATE
+const noteStyles = {};
 
-  const [colorMenuOpen, setColorMenuOpen] = useState(false);
-  const [deleteMenuOpen, setDeleteMenuOpen] = useState(false);
+const Sticky = ({note}) => {
+  const { functions: {
+    addNote,
+    deleteNote,
+    changeNoteColor,
+    updateNote,
+  } } = useNoteList();
+
+  const [colorMenu, toggleColorMenu] = useToggle();
+  const [deleteMenu, toggleDeleteMenu] = useToggle();
 
   return (
     <article className="sticky-note aspect-1/1 w-full grid grid-rows-[auto_1fr] overflow-hidden relative transition"
-      style={noteStyles}
-    >
+    style={noteStyles}>
       <header className="py-2 px-4 text-center leading-none text-xl bg-black/15 grid grid-cols-[auto_1fr_auto] font-bold">
+        
+        {/* Open color menu button */}
         <button className="cursor-pointer opacity-50 hover:opacity-100 transition"
-          onClick={() => setColorMenuOpen(true)}
-        >
-          <IoMdColorPalette />
-        </button>
+          onClick={() => toggleColorMenu(true)}
+        ><IoMdColorPalette /></button>
 
+        {/* Note title input */}
         <input className="outline-0 text-center w-full"
           placeholder="Note Title"
-          value={title}
-          onChange={(e) => {
-            updateNote(id, "title", e.target.value);
-          }}
+          value={note.title}
+          onChange={(e) => updateNote(note.id, "title", e.target.value)}
         />
 
+        {/* Open delete menu button */}
         <button className="cursor-pointer opacity-50 hover:opacity-100 transition"
-          onClick={() => setDeleteMenuOpen(true)}
-        >
-          <MdDelete />
-        </button>
+          onClick={() => toggleDeleteMenu(true)}
+        ><MdDelete /></button>
+
       </header>
 
+      {/* Note content textarea */}
       <textarea className="py-2 px-4 resize-none outline-0 h-full text-lg"
         placeholder="Jot this down..."
-        value={content}
-        onChange={(e) => {
-          updateNote(id, "content", e.target.value);
-        }}
+        value={note.content}
+        onChange={(e) => updateNote(note.id, "content", e.target.value)}
       />
 
-      {colorMenuOpen && (
-        <ColorMenu 
-          colors={noteColors}
-          changeColor={changeNoteColor}
-          noteId={id}
-          curColId={colorId}
-          closeMenu={() => setColorMenuOpen(false)}
-        />
-      )}
+      {/* Menus */}
 
-      {deleteMenuOpen && (
-        <DeleteMenu
-          closeMenu={() => setDeleteMenuOpen(false)}
-          deleteFunc={() => deleteNote(id)}
-        />
-      )}
+      {colorMenu && <ColorMenu note={note} closeMenu={() => toggleColorMenu(false)} /> }
+
+      {deleteMenu && <DeleteMenu closeMenu={() => toggleDeleteMenu(false)} 
+        deleteFunc={() => deleteNote(note.id)} />}
+
     </article>
   )
 }

@@ -60,3 +60,17 @@
 .heading-4 {
   @apply text-lg font-semibold;
 }
+
+/* Buttons */
+
+.menu-btn {
+  @apply flex items-center justify-center cursor-pointer size-12 transition shadow-xl rounded-full;
+}
+
+.btn-dark {
+  @apply bg-btn-bg-dk hover:bg-btn-bg-acc text-btn-text;
+}
+
+.btn-acc {
+  @apply bg-btn-bg-acc hover:bg-btn-bg-pr text-btn-text;
+}
