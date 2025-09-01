@@ -1,5 +1,6 @@
 import { useCustomTheme } from "../hooks/useCustomContext";
 import ThemeBgSelect from "./ThemeBgSelect";
+import FontFamSelect from "./custom-inputs/FontFamSelect";
 
 const CustomThemeForm = () => {
   const { draft, set } = useCustomTheme();
@@ -8,10 +9,39 @@ const CustomThemeForm = () => {
     <section className='h-full px-4 py-6 overflow-y-auto font-sans text-text'>
       <section className='max-w-[50rem] mx-auto grid gap-4'>
 
+        <h2 className='heading-2'>Create Your Custom Theme</h2>
+
+        {/* Background */}
         <div className="form-section">
-          <h2 className='heading-2'>Create Your Custom Theme</h2>
+          <h3 className="heading-3">Background</h3>
           <ThemeBgSelect />
         </div>
+
+        {/* Font */}
+        <div className="form-section">
+          <h3 className="heading-3">Font</h3>
+          <FontFamSelect
+            value={draft?.backgroundStyles?.fontFamily}
+            onChange={(e) => set.backgroundStyle("fontFamily", e.target.value)}
+          />
+          <label className="block-label">
+            <span>Text Color</span>
+            <input type="color" className="block-color-input"
+              value={draft?.backgroundStyles?.color}
+              onChange={(e) => set.backgroundStyle("color", e.target.value)}
+            />
+          </label>
+          <p className="text-lg p-2 bg-borders/25 rounded border border-borders"
+            style={{
+              fontFamily: draft?.backgroundStyles?.fontFamily,
+              color: draft?.backgroundStyles?.color,
+              backgroundColor: draft?.backgroundStyles?.backgroundColor
+            }}
+          >This is some example text!</p>
+        </div>
+
+        {/* Note Styles */}
+        
 
       </section>
     </section>

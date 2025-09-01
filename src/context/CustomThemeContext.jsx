@@ -52,6 +52,7 @@ const defaultCustomTheme = {
   name: "custom",
   backgroundStyles: {
     fontFamily: loadedFonts[0].fontFamily,
+    color: "#242424",
     backgroundColor: "#EEEEEE",
   },
   noteSectionStyles: {
@@ -100,14 +101,12 @@ export default function CustomThemeProvider({ children }) {
     }));
   }
 
-  const set = () => {
-    return {
-      backgroundStyle: getSetFunc("backgroundStyles"),
-      noteSectionStyle: getSetFunc("noteSectionStyles"),
-      noteStyle: getSetFunc("noteStyles"),
-      noteColor: setNoteColor,
-      colorVariable: setColorVariable,
-    }
+  const set = {
+    backgroundStyle: getSetFunc("backgroundStyles"),
+    noteSectionStyle: getSetFunc("noteSectionStyles"),
+    noteStyle: getSetFunc("noteStyles"),
+    noteColor: setNoteColor,
+    colorVariable: setColorVariable,
   }
 
   const saveDraft = () => {
@@ -119,6 +118,7 @@ export default function CustomThemeProvider({ children }) {
       ...prev,
       backgroundStyles: {
         fontFamily: prev.backgroundStyles.fontFamily,
+        color: prev.backgroundStyles.color,
         ...bgStyleObj,
       }
     }));

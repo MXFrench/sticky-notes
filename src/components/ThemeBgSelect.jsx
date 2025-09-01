@@ -92,7 +92,7 @@ const ThemeBgSelect = () => {
           <label className="grid grid-cols-[auto_1fr] items-center gap-2 cursor-pointer max-sm:grid-cols-1">
              <span className="text-lg font-semibold">Choose Color: </span>
              <input type="color"
-               className="cursor-pointer p-1 rounded border border-borders w-full h-12"
+               className="block-color-input"
                value={color}
                onChange={(e) => setColor(e.target.value)}
              />

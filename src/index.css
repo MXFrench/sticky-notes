@@ -94,6 +94,10 @@
   font-semibold text-lg;
 }
 
+.block-color-input {
+  @apply cursor-pointer p-1 rounded border border-borders w-full h-12;
+}
+
 .input {
   @apply px-2 py-1 w-full
   outline-0 focus-visible:ring-2 ring-btn-bg-pr/50 rounded-xs
