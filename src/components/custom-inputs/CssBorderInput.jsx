@@ -9,8 +9,6 @@ const borderTypes = [
   "outset",
 ];
 
-// 0px solid #000000
-
 const parseBorder = (border) => {
   const bits = border.split(" ");
   return bits.map(bit => bit.split("px").join(""));

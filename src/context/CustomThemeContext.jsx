@@ -62,7 +62,7 @@ const defaultCustomTheme = {
   noteStyles: {
     borderRadius: "4px",
     boxShadow: "0 0 0 0 #000000",
-    border: "0 px solid #000000",
+    border: "0px solid #C7C7C7",
   },
   noteColors: noteColorsTemplate,
   colorVariables: colorVarsTemplate,
@@ -124,11 +124,17 @@ export default function CustomThemeProvider({ children }) {
     }));
   }
 
+  const getVarVal = (id) => {
+    const chosenVar = draft.colorVariables.filter(col => id === col.id)[0];
+    return chosenVar.value;
+  }
+
   const returnVal = {
     draft,
     set,
     setBgStyles,
     saveDraft,
+    getVarVal,
   }
 
   return (

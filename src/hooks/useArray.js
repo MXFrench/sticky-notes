@@ -5,7 +5,7 @@ const getFuncVal = (defaultValue) => {
     return defaultValue;
   }
 
-export default function useArray (defaultValue) {
+export default function useArray (defaultValue = []) {
   const [arr, setArr] = useState(() => getFuncVal(defaultValue));
 
   const updateArr = (index, newValue) => {

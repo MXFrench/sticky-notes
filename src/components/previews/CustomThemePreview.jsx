@@ -1,24 +1,21 @@
 import { useEffect, useState } from 'react'
 import { getBlackWhite } from "../../lib/functions";
+import { useCustomTheme } from '../../hooks/useCustomContext';
 
-const CustomThemePreview = ({ fields, noteColors, bgStyles }) => {
+const CustomThemePreview = () => {
+  const { draft: { backgroundStyles, noteSectionStyles, noteStyles, noteColors } } = useCustomTheme();
   const [curCol, setCurCol] = useState(0);
 
   return (
     <section className="w-full rounded border border-borders p-4 grid gap-3 place-content-center"
-      style={{
-        fontFamily: fields.nFontFam,
-        color: fields.nTxtCol,
-        ...bgStyles,
-      }}
+      style={backgroundStyles}
     >
       {/* Mock Sticky */}
       <article className="aspect-1/1 bg-gray-100 max-w-[20rem] grid grid-rows-[auto_1fr] overflow-hidden relative transition"
         style={{
-          borderRadius: `${fields.nBorderRad}px`,
-          boxShadow: fields.nShadow,
+          ...noteSectionStyles,
+          ...noteStyles,
           backgroundColor: noteColors[curCol],
-          border: fields.nBorder,
         }}
       >
         <header className="py-2 px-4 text-center leading-none text-xl bg-black/15 font-bold">
@@ -28,7 +25,7 @@ const CustomThemePreview = ({ fields, noteColors, bgStyles }) => {
       </article>
       
       {/* Note Color Chooser */}
-      <h4 className='font-bold text-xl text-text' style={{color: getBlackWhite(bgStyles.backgroundColor)}}>Choose Note Color:</h4>
+      <h4 className='font-bold text-xl text-text' style={{color: getBlackWhite(backgroundStyles.backgroundColor)}}>Choose Note Color:</h4>
       <div className="grid grid-cols-6 gap-2 sm:gap-4">
         {noteColors.map((col, i) => (
           <button key={`${col}${i}`} className={`aspect-square cursor-pointer rounded border border-borders transition ${curCol === i && "ring-2 ring-btn-bg-pr/50"}`}
