@@ -53,6 +53,11 @@ export default function NoteListProvider({ children }) {
     setSavedNotes(noteList);
   }
 
+  const getFormatted = () => {
+    saveNotes();
+    return noteList.reduce((a, c) => a + `${c.title}\n${c.content}\n\n`, "");
+  }
+
   // Return
   const returnVal = {
     noteList,
@@ -63,6 +68,7 @@ export default function NoteListProvider({ children }) {
       updateNote,
     },
     saveNotes,
+    getFormatted
   }
 
   return (
