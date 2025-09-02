@@ -83,10 +83,25 @@
   @apply grid gap-4;
 }
 
+.form-sub-section {
+  @apply grid gap-4 sm:grid-cols-2;
+}
+
+/* Form components */
+
 .inline-label {
   @apply grid grid-cols-[auto_1fr] gap-1 items-center px-2 
   rounded-sm border border-borders bg-borders/25
   text-sm font-semibold;
+}
+
+.inline-label > span {
+  @apply text-sm font-semibold;
+}
+
+.half-label {
+  @apply grid grid-cols-[auto_1fr] items-center gap-2 px-2 py-1 
+  border border-borders rounded;
 }
 
 .block-label {

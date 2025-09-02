@@ -1,24 +1,26 @@
 import { useCustomTheme } from "../hooks/useCustomContext";
 import ThemeBgSelect from "./ThemeBgSelect";
 import FontFamSelect from "./custom-inputs/FontFamSelect";
+import CssBorderInput from "./custom-inputs/CssBorderInput";
+import CssBoxShadowInput from "./custom-inputs/CssBoxShadowInput";
 
 const CustomThemeForm = () => {
   const { draft, set } = useCustomTheme();
 
   return (
     <section className='h-full px-4 py-6 overflow-y-auto font-sans text-text'>
-      <section className='max-w-[50rem] mx-auto grid gap-4'>
+      <section className='max-w-[50rem] mx-auto grid gap-8'>
 
         <h2 className='heading-2'>Create Your Custom Theme</h2>
 
         {/* Background */}
-        <div className="form-section">
+        <section className="form-section">
           <h3 className="heading-3">Background</h3>
           <ThemeBgSelect />
-        </div>
+        </section>
 
         {/* Font */}
-        <div className="form-section">
+        <section className="form-section">
           <h3 className="heading-3">Font</h3>
           <FontFamSelect
             value={draft?.backgroundStyles?.fontFamily}
@@ -38,10 +40,60 @@ const CustomThemeForm = () => {
               backgroundColor: draft?.backgroundStyles?.backgroundColor
             }}
           >This is some example text!</p>
-        </div>
+        </section>
 
         {/* Note Styles */}
-        
+        <section className="form-section">
+          <h3 className="heading-3">Note Styles</h3>
+
+          <section className="form-sub-section">
+
+            {/* Font Family */}
+            <FontFamSelect
+              value={draft?.noteSectionStyles?.fontFamily}
+              onChange={(e) => set.noteSectionStyle("fontFamily", e.target.value)}
+            />
+
+            {/* Text Color */}
+            <label className="half-label">
+              <span>Text Color</span>
+              <input type="color"
+                className="w-full cursor-pointer"
+                value={draft?.noteSectionStyles?.color}
+                onChange={(e) => set.noteSectionStyle("color", e.target.value)}
+              />
+            </label>
+
+            {/* Border */}
+            <CssBorderInput
+              value={draft?.noteStyles?.border}
+              onChange={(val) => set.noteStyle("border", val)}
+            />
+
+            {/* Shadow */}
+            <CssBoxShadowInput
+              value={draft?.noteStyles?.boxShadow}
+              onChange={(val) => set.noteStyle("boxShadow", val)}
+            />
+
+            {/* Border Radius */}
+            <label className="half-label">
+              <span>Border Radius</span>
+              <input type="number"
+                min={0}
+                className="w-full py-1 px-2 text-center outline-0 focus-visible:ring-2 ring-btn-bg-pr transition rounded"
+                value={draft?.noteStyles?.borderRadius}
+                onChange={(e) => set.noteStyle("borderRadius", e.target.value)}
+              />
+            </label>
+
+          </section>
+
+          <section className="grid grid-4">
+            {/* NoteColorSelector */}
+          </section>
+
+        </section>
 
       </section>
     </section>
