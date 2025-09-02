@@ -26,6 +26,11 @@
   --color-delete: var(--delete);
 }
 
+select, option {
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
 /* Sticky note scrollbar */
 
 .sticky-note textarea::-webkit-scrollbar {

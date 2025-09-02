@@ -10,7 +10,7 @@ Todo:
 
 NEXT_TODO:
   ✅ Add more font options
-  (maybe) add an export theme function that exports custom theme data to a file to download so that Meredith can add it to the theme collection.
+  ✅ (maybe) add an export theme function that exports custom theme data to a file to download so that Meredith can add it to the theme collection.
   Export notes?
   Add more installed themes
   ✅ Create a custom font family selector that displays a preview of what the font will look like/just add font family inline style to each option tag
