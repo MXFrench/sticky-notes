@@ -24,22 +24,29 @@ const setTabs = [
   
 ];
 
-const getDefault = (currentValue, type, defaultValue) => {
-  if (!currentValue || !currentValue?.includes(type)) return defaultValue;
-  return currentValue;
+const getCurrentTab = (bgStyles) => {
+  if (!bgStyles.backgroundImage) return "color";
+  if (bgStyles.backgroundImage.includes("url")) return "image";
+  if (bgStyles.backgroundSize) return "pattern";
+  return "gradient";
 }
 
 const ThemeBgSelect = () => {
   const { draft: { backgroundStyles }, setBgStyles } = useCustomTheme();
-  const [tab, setTab] = useState(setTabs[0].name);
+  const [tab, setTab] = useState(getCurrentTab(backgroundStyles) || setTabs[0].name);
   
   const [color, setColor] = useState(backgroundStyles.backgroundColor || "#EEEEEE");
-  const [gradient, setGradient] = useState(
-    getDefault(backgroundStyles.backgroundImage, "-gradient(", "linear-gradient(45deg, #ec7374 0%, #ffffff 100%)")
-  );
+  const [gradient, setGradient] = useState(() => {
+    const curVal = backgroundStyles.backgroundImage;
+    if (!curVal || !curVal?.includes("-gradient")) return "linear-gradient(45deg, #ec7374 0%, #ffffff 100%)";
+    return curVal;
+  });
   const [pattern, setPattern] = useState({});
-  const [image, setImage] = useState(
-    getDefault(backgroundStyles.backgroundImage, "url(", "url('https://placehold.co/500x200')")
+  const [image, setImage] = useState(() => {
+    const curVal = backgroundStyles.backgroundImage;
+    if (!curVal || !curVal?.includes("url(")) return "https://placehold.co/800x192";
+    return curVal.split("(")[1].split(")").join("");
+  }
   );
 
   useEffect(() => {

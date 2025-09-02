@@ -6,6 +6,7 @@ import { capitalize } from "../lib/functions";
 import { useTheme } from "../hooks/useCustomContext";
 import { IoMdClose } from "react-icons/io";
 import CustomThemeProvider from "../context/CustomThemeContext";
+import PopupFooter from "./PopupFooter";
 
 const SettingsPopup = ({ close }) => {
   const { theme } = useTheme();
@@ -28,7 +29,8 @@ const SettingsPopup = ({ close }) => {
         {customOpen ? (
           <CustomThemeProvider>
             <CustomThemeForm />
-            {/* <PopupFooter /> // Needs to be created and/or renamed */}
+
+            <PopupFooter closePage={() => toggleCustom(false)} />
           </CustomThemeProvider>
         ) : (
           <section className="h-full grid grid-cols-3 auto-rows-min max-lg:grid-cols-2 max-sm:grid-cols-1 gap-4 px-4 py-6 overflow-y-auto">
@@ -52,23 +54,3 @@ const SettingsPopup = ({ close }) => {
 }
 
 export default SettingsPopup
-
-
-
-          // {/* Temporary button */}
-          // {/* <button className="bg-blue-500 py-2 px-4 rounded cursor-pointer hover:bg-blue-600 transition w-20 m-8 font-bold text-white"
-          //   onClick={() => toggleCustom(false)}
-          // >Close</button> */}
-          // {/* <footer className="px-4 py-3 border-t border-borders flex justify-center gap-4">
-          //   <button className="px-4 py-2 text-btn-text bg-btn-bg-dk hover:bg-btn-bg-acc cursor-pointer transition rounded leading-none"
-          //     onClick={() => toggleCustom(false)}
-          //   >Cancel</button>
-
-          //   <button className="px-4 py-2 text-btn-text bg-btn-bg-pr hover:bg-btn-bg-acc cursor-pointer transition rounded leading-none"
-          //     onClick={() => setCustomTheme(customTheme.getThemeData())}
-          //   >Save</button>
-
-          //   <button className="px-4 py-2 text-btn-text bg-btn-bg-dk/75 hover:bg-btn-bg-dk cursor-pointer transition rounded leading-none"
-          //     onClick={() => customTheme.saveDraft()}
-          //   >Save Draft</button>
-          // </footer> */}

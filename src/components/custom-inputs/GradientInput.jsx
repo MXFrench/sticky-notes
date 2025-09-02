@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import useArray from "../../hooks/useArray";
+import ControlledNumberInput from "./ControlledNumberInput";
 
 const gradientTypes = [
   {
@@ -50,7 +51,7 @@ const strToVals = (value) => {
 const valsToStr = (vals) => {
   const isLinear = vals.length === 5;
   const stringified = vals.map((v, i) => {
-    if (typeof v === "string") return v;
+    if (v.toString().includes("#")) return v;
     if (isLinear && i === 0) return `${v}deg`;
     return `${v}%`;
   });
@@ -104,12 +105,19 @@ const GradientInput = ({ value, onChange }) => {
         {gradVals?.map((v, i) => (
           <label key={i} className="inline-label w-40">
             <span>{getLabel(i)}</span>
-            <input className="input"
-              type={JSON.stringify(v).includes("#") ? "color" : "number"}
-              min={0}
-              value={v}
-              onChange={(e) => updateGradVals(i, e.target.value)}
-            />
+            {v.toString().includes("#") ? (
+              <input className="input"
+                type="color"
+                value={v}
+                onChange={(e) => updateGradVals(i, e.target.value)}
+              />
+            ) : (
+              <ControlledNumberInput
+                min={0} max={(i === 0 && gradVals.length === 5) ? 360 : 100}
+                value={v}
+                onChange={(val) => updateGradVals(i, val)}
+              />
+            )}
           </label>
         ))}
       </div>
