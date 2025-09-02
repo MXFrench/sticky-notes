@@ -13,9 +13,9 @@ const SettingsPopup = ({ close }) => {
   const [customOpen, toggleCustom] = useToggle();
 
   return (
-    <div className="fixed h-screen w-full inset-0 bg-black/75 z-100 backdrop-blur-xs py-12 px-4">
+    <div className="fixed h-screen w-full inset-0 bg-black/75 z-100 backdrop-blur-xs py-12 px-4 max-sm:py-4 max-sm:px-2">
       {/* Close Button */}
-      <button className="absolute top-4 right-4 text-white p-2 rounded-full cursor-pointer transition hover:bg-white/15"
+      <button className="absolute top-4 right-4 max-sm:top-6 max-sm:text-text text-white p-2 rounded-full cursor-pointer transition hover:bg-white/15"
         onClick={close}
       ><IoMdClose /></button>
 

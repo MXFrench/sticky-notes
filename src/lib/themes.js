@@ -1,5 +1,6 @@
 import fontData from "./fontData";
 const { getFamily } = fontData();
+import flowersBg from "../assets/flowersBg.jpg";
 
 const themes = [
   {
@@ -126,6 +127,142 @@ const themes = [
       },
     ],
   },
+  {
+    "name": "midnight",
+    "backgroundStyles": {
+      "fontFamily": "\"Asimovian\", sans-serif",
+      "color": "#ffffff",
+      "backgroundColor": "#171717"
+    },
+    "noteSectionStyles": {
+      "fontFamily": "\"Geo\", sans-serif",
+      "color": "#000000"
+    },
+    "noteStyles": {
+      "borderRadius": "4px",
+      "boxShadow": "0px 5px 24px 10px #4d4d4d",
+      "border": "2px double #000000"
+    },
+    "noteColors": [
+      "#fdfecd",
+      "#feb4b4",
+      "#b3ffc2",
+      "#add2ff",
+      "#cbc7ff",
+      "#ffffff"
+    ],
+    "colorVariables": [
+      {
+        "id": "--background",
+        "name": "Background Color",
+        "value": "#292929"
+      },
+      {
+        "id": "--text",
+        "name": "Text Color",
+        "value": "#ffffff"
+      },
+      {
+        "id": "--borders",
+        "name": "Borders Color",
+        "value": "#707070"
+      },
+      {
+        "id": "--btn-bg-dk",
+        "name": "Button Dark Background",
+        "value": "#e3e3e3"
+      },
+      {
+        "id": "--btn-bg-pr",
+        "name": "Button Primary Background",
+        "value": "#ffc2fa"
+      },
+      {
+        "id": "--btn-bg-acc",
+        "name": "Button Accent Background",
+        "value": "#befefa"
+      },
+      {
+        "id": "--btn-text",
+        "name": "Button Text Color",
+        "value": "#000000"
+      },
+      {
+        "id": "--delete",
+        "name": "Some Red Color",
+        "value": "#ff8a8e"
+      }
+    ]
+  },
+  {
+    "name": "flowers",
+    "backgroundStyles": {
+      "fontFamily": "\"Dancing Script\", cursive",
+      "color": "#323232",
+      "backgroundImage": `url("${flowersBg}")`,
+      "backgroundSize": "cover",
+      "backgroundPosition": "center"
+    },
+    "noteSectionStyles": {
+      "fontFamily": "\"Nanum Myeongjo\", serif",
+      "color": "#2e282a"
+    },
+    "noteStyles": {
+      "borderRadius": "10px",
+      "boxShadow": "0px 0px 24px -8px #a3a09e",
+      "border": "4px solid #ffffff"
+    },
+    "noteColors": [
+      "#f6f0ec",
+      "#fee1e9",
+      "#eafed2",
+      "#c2e0f5",
+      "#cdfed3",
+      "#feefbe"
+    ],
+    "colorVariables": [
+      {
+        "id": "--background",
+        "name": "Background Color",
+        "value": "#f5f0ec"
+      },
+      {
+        "id": "--text",
+        "name": "Text Color",
+        "value": "#4d4d4d"
+      },
+      {
+        "id": "--borders",
+        "name": "Borders Color",
+        "value": "#707070"
+      },
+      {
+        "id": "--btn-bg-dk",
+        "name": "Button Dark Background",
+        "value": "#697d4a"
+      },
+      {
+        "id": "--btn-bg-pr",
+        "name": "Button Primary Background",
+        "value": "#c59c07"
+      },
+      {
+        "id": "--btn-bg-acc",
+        "name": "Button Accent Background",
+        "value": "#ed8aa0"
+      },
+      {
+        "id": "--btn-text",
+        "name": "Button Text Color",
+        "value": "#ffffff"
+      },
+      {
+        "id": "--delete",
+        "name": "Some Red Color",
+        "value": "#b43c40"
+      }
+    ]
+  }
 ];
 
 export default themes;

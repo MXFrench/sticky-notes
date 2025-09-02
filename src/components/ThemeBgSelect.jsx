@@ -79,7 +79,7 @@ const ThemeBgSelect = () => {
   return (
     <div className="form-section">
       {/* Tabs */}
-      <section className="grid grid-cols-4 max-md:grid-cols-2 gap-4">
+      <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {setTabs.map(t => (
           <button key={t.name} className={`w-full border border-btn-bg-acc rounded py-1 px-2 cursor-pointer hover:bg-btn-bg-acc hover:text-btn-text transition ${tab === t.name && "bg-btn-bg-dk text-btn-text"}`}
             onClick={() => setTab(t.name)}
@@ -89,7 +89,7 @@ const ThemeBgSelect = () => {
 
       {/* Preview */}
       <section style={backgroundStyles} className="border border-borders h-48 rounded-sm grid place-content-center">
-        <p className="text-lg font-bold" style={{color: getBlackWhite(backgroundStyles?.backgroundColor)}}>Preview</p>
+        <p className="text-xl font-bold" style={{color: getBlackWhite(backgroundStyles?.backgroundColor)}}>Preview</p>
       </section>
 
       <section className="border border-borders rounded p-4">

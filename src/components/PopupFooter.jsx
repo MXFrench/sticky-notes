@@ -16,7 +16,7 @@ const PopupFooter = ({ closePage }) => {
   }
 
   return (
-    <footer className="px-4 py-3 border-t border-borders flex justify-center gap-4">
+    <footer className="px-2 py-3 border-t border-borders flex justify-center gap-4 flex-wrap">
       <button className="px-4 py-2 text-btn-text bg-btn-bg-dk hover:bg-btn-bg-acc cursor-pointer transition rounded leading-none"
         onClick={closePage}
       >Cancel</button>

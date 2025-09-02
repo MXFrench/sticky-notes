@@ -11,7 +11,7 @@ function App() {
   
   return (
     <NoteListProvider>
-      <main className="min-h-screen py-12 px-8 bg-background text-text" style={theme?.backgroundStyles}>
+      <main className="h-screen w-full overflow-y-auto py-12 px-8 bg-background text-text" style={theme?.backgroundStyles}>
         <div className="mx-auto max-w-[100rem] grid gap-8">
           <Header openSettings={() => toggleSettings(true)} />
 
