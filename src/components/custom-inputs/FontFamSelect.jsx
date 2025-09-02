@@ -8,7 +8,9 @@ const FontFamSelect = ({value, onChange}) => {
       onChange={onChange}
     >
       {loadedFonts.map(({ name, fontFamily }) => (
-        <option key={name} value={fontFamily}>{name}</option>
+        <option key={name} value={fontFamily}
+          style={{ fontFamily: fontFamily }}
+        >{name}</option>
       ))}
     </select>
   )

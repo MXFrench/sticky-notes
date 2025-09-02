@@ -1,7 +1,7 @@
 import { createContext, useState } from "react";
 import { useLocalStorage } from "../hooks/useStorage";
 import fontData from "../lib/fontData";
-const { loadedFonts } = fontData();
+const { getFamily } = fontData();
 
 export const CustomThemeContext = createContext();
 
@@ -51,12 +51,12 @@ const colorVarsTemplate = [
 const defaultCustomTheme = {
   name: "custom",
   backgroundStyles: {
-    fontFamily: loadedFonts[0].fontFamily,
+    fontFamily: getFamily("Inter"),
     color: "#242424",
     backgroundColor: "#EEEEEE",
   },
   noteSectionStyles: {
-    fontFamily: loadedFonts[0].fontFamily,
+    fontFamily: getFamily("Inter"),
     color: "#000000",
   },
   noteStyles: {

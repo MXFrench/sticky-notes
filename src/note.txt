@@ -3,9 +3,14 @@ Todo:
   ✅ Rework note data thing with context to avoid endless nesting
   ✅ Create useReadStorage hook
   ✅ Create context for theme
-  - Create context files for custom themes
-  - Update css with consolidated classes, especially for form inputs
-  - Udpate custom inputs to act more like custom inputs with vaue and onchange
-  ✅ Put the theme provider wrapper in main.jsx since the whole site will need it
+  ✅ Create context files for custom themes
+  ✅ Update css with consolidated classes, especially for form inputs
+  ✅ Udpate custom inputs to act more like custom inputs with vaue and onchange
+  ✅ Put the theme provider wrapper in main.jsx since the whole site will need inputs
 
-NOTE: When finished with the useCustomTheme implementation, delete old useCustomTheme hook
+NEXT_TODO:
+  ✅ Add more font options
+  (maybe) add an export theme function that exports custom theme data to a file to download so that Meredith can add it to the theme collection.
+  Export notes?
+  Add more installed themes
+  ✅ Create a custom font family selector that displays a preview of what the font will look like/just add font family inline style to each option tag
