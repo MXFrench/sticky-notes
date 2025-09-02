@@ -5,7 +5,6 @@ import themes from "../lib/themes";
 import { capitalize } from "../lib/functions";
 import { useTheme } from "../hooks/useCustomContext";
 import { IoMdClose } from "react-icons/io";
-import CustomThemeProvider from "../context/CustomThemeContext";
 import PopupFooter from "./PopupFooter";
 
 const SettingsPopup = ({ close }) => {
@@ -27,11 +26,11 @@ const SettingsPopup = ({ close }) => {
         </header>
         
         {customOpen ? (
-          <CustomThemeProvider>
+          <>
             <CustomThemeForm />
 
             <PopupFooter closePage={() => toggleCustom(false)} />
-          </CustomThemeProvider>
+          </>
         ) : (
           <section className="h-full grid grid-cols-3 auto-rows-min max-lg:grid-cols-2 max-sm:grid-cols-1 gap-4 px-4 py-6 overflow-y-auto">
             {/* Create custom theme button */}
